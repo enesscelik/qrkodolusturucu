@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönlendiriliyor...</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0f;
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .bg::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .bg::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      right: -10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%);
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(40px, 30px); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      max-width: 360px;
+      width: 90%;
+    }
+
+    .icon-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+    .icon-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      opacity: 0.3;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .icon-ring svg {
+      width: 36px;
+      height: 36px;
+      fill: white;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: #f1f5f9;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6366f1;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; background: #06b6d4; }
+    .dot:nth-child(3) { animation-delay: 0.4s; background: #10b981; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .fallback {
+      margin-top: 2rem;
+      display: none;
+    }
+    .fallback p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1rem;
+    }
+    .store-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .store-btn.ios {
+      background: rgba(0,0,0,0.4);
+      color: #f1f5f9;
+    }
+    .store-btn.ios:hover { background: rgba(255,255,255,0.08); }
+    .store-btn.android {
+      background: rgba(16,185,129,0.15);
+      color: #6ee7b7;
+      border-color: rgba(16,185,129,0.2);
+    }
+    .store-btn.android:hover { background: rgba(16,185,129,0.25); }
+    .store-btn svg { width: 20px; height: 20px; }
+
+    #device-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      background: rgba(99,102,241,0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99,102,241,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+  <div class="icon-ring">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+  </div>
+
+  <span id="device-label">Cihaz algılanıyor</span>
+  <h1>Yönlendiriliyor</h1>
+  <p id="status-text">Cihazınız algılanıyor, uygun mağazaya yönlendiriliyorsunuz...</p>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="fallback" id="fallback">
+    <p>Otomatik yönlendirme çalışmadıysa aşağıdaki bağlantıları kullanın:</p>
+    <div class="store-btns">
+      <a href="#" id="ios-link" class="store-btn ios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        App Store (iOS)
+      </a>
+      <a href="#" id="android-link" class="store-btn android">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.34l1.03-1.786a.4.4 0 0 0-.695-.4l-1.045 1.81A6.26 6.26 0 0 0 14.25 14H9.75a6.26 6.26 0 0 0-2.563.964L6.143 13.154a.4.4 0 0 0-.695.4l1.03 1.786A5.986 5.986 0 0 0 4 20h16a5.986 5.986 0 0 0-2.477-4.66zM9 18H7v-2h2v2zm8 0h-2v-2h2v2zM3.196 8.82l1.575 2.728A7.957 7.957 0 0 1 7.59 9.84L5.987 7.053a.4.4 0 1 1 .693-.4l1.617 2.8A7.96 7.96 0 0 1 12 9a7.96 7.96 0 0 1 1.703.453l1.617-2.8a.4.4 0 1 1 .693.4L14.41 9.84a7.957 7.957 0 0 1 2.819 1.708l1.575-2.727a.4.4 0 1 1 .693.4l-1.64 2.84A7.927 7.927 0 0 1 20 16H4a7.927 7.927 0 0 1 2.143-3.94L4.503 9.22a.4.4 0 0 1 .693-.4z"/></svg>
+        Google Play (Android)
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // URL parametrelerinden linkleri oku
+  const params = new URLSearchParams(window.location.search);
+  const iosUrl = params.get('ios') || '#';
+  const androidUrl = params.get('android') || '#';
+
+  // Fallback linkleri doldur
+  document.getElementById('ios-link').href = iosUrl;
+  document.getElementById('android-link').href = androidUrl;
+
+  function detectDevice() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'ios';
+    if (/android/i.test(ua)) return 'android';
+    return 'unknown';
+  }
+
+  const device = detectDevice();
+  const label = document.getElementById('device-label');
+  const statusText = document.getElementById('status-text');
+
+  if (device === 'ios') {
+    label.textContent = '🍎 iOS Cihazı';
+    label.style.background = 'rgba(0,0,0,0.3)';
+    label.style.color = '#e2e8f0';
+    label.style.borderColor = 'rgba(255,255,255,0.15)';
+    statusText.textContent = 'iPhone/iPad algılandı. App Store\'a yönlendiriliyorsunuz...';
+    setTimeout(() => { window.location.href = iosUrl; }, 1500);
+  } else if (device === 'android') {
+    label.textContent = '🤖 Android Cihazı';
+    label.style.background = 'rgba(16,185,129,0.12)';
+    label.style.color = '#6ee7b7';
+    label.style.borderColor = 'rgba(16,185,129,0.2)';
+    statusText.textContent = 'Android cihazı algılandı. Google Play\'e yönlendiriliyorsunuz...';
+    setTimeout(() => { window.location.href = androidUrl; }, 1500);
+  } else {
+    label.textContent = '💻 Masaüstü';
+    label.style.background = 'rgba(245,158,11,0.12)';
+    label.style.color = '#fcd34d';
+    label.style.borderColor = 'rgba(245,158,11,0.2)';
+    statusText.textContent = 'Mobil cihaz algılanamadı. Lütfen bir mağaza seçin:';
+    document.querySelector('.dots').style.display = 'none';
+    document.getElementById('fallback').style.display = 'block';
+  }
+
+  // 5 saniye sonra fallback göster (yönlendirme olmazsa)
+  setTimeout(() => {
+    document.getElementById('fallback').style.display = 'block';
+  }, 5000);
+</script>
+
+</body>
+</html>
